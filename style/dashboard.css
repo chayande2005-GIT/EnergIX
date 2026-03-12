@@ -1,0 +1,210 @@
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    margin: 0;
+    background-image:url(Img.jpg);
+    background-size: cover;
+    background-position: center;
+    color: #333;
+}
+
+/* Navigation Bar */
+.navbar {
+    background-color: #A59368;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 25px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.navbar .logo {
+    color: white;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+.logo-img {
+    height: 35px;
+    width: 35px;
+    vertical-align: middle;
+    margin-left: 8px;
+}
+
+.navbar .nav-links {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar .nav-links li {
+    margin-left: 20px;
+}
+
+.navbar .nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1em;
+    transition: color 0.3s;
+}
+
+.navbar .nav-links a:hover {
+    color: #ffcc00;
+}
+
+header {
+    background: linear-gradient(90deg, #1fbfb8, #05716c,#1978a5,#031163);
+    color: white;
+    padding: 25px;
+    text-align: center;
+    font-size: 1.3em;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Main Layout */
+
+main {
+    padding: 20px;
+    display: grid;
+    /* Two-column layout: left column for the section card, right column for the chart */
+    grid-template-columns: 360px 1fr;
+    gap: 20px;
+    justify-content: center;      /* Center the grid horizontally */
+    max-width: 1100px;            /* Limit the width */
+    margin: 0 auto;               /* Center the main container */
+    align-items: start; /* Make columns align to top so chart stays level with left column */
+}
+
+/* Card Style */
+.table-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.table-card:hover {
+    transform: translateY(-3px);
+}
+
+.table-card h2 {
+    margin-top: 0;
+    color: #004c99;
+}
+
+/* Ensure the selection card occupies the left column explicitly */
+.selection_card {
+    grid-column: 1 / 2;
+    width: 100%;
+    align-self: start; /* keep it aligned to top of the column */
+    display: flex;
+    flex-direction: column;
+    gap: 18px; /* space between stacked cards */
+}
+
+/* Stronger placement rules to ensure the left selection and right chart stay in their columns */
+main > .selection_card { grid-column: 1 / 2; }
+main > .chart-container { grid-column: 2 / 3; justify-self: stretch; }
+
+/* Table Style */
+.table-card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.table-card th, .table-card td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    font-size: 1em;
+}
+
+.table-card th {
+    background-color: #f8f9fa;
+    font-weight: bold;
+}
+
+/* Buttons */
+.btn {
+    width: 100%;
+    height: 45px;
+    background: #fff;
+    border: none;
+    outline: none;
+    border-radius: 40px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+    cursor: pointer;
+    font-size: 16px;
+    color: #333;
+    font-weight: 600;
+    transition: transform 0.2s;
+}
+/* Make all buttons same size in table cards */
+.table-card .btn {
+    min-width: 90px;
+    height: 38px;
+    padding: 0;
+    display: inline-block;
+    font-size: 1em;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+.btn-green { background-color: #28a745; color: white; }
+.btn-red { background-color: #dc3545; color: white; }
+.btn-yellow { background-color: #ffc107; color: black; }
+
+/* Chart */
+.chart-container {
+    /* place chart in the right-hand column */
+    grid-column: 2 / 3;
+    background: transparent;
+    backdrop-filter: blur(20px);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(255, 253, 253, 0.6);
+    align-self: start; /* ensure chart container sits at top of the right column */
+    display: flex;
+    align-items: center; /* center canvas vertically inside the card */
+    justify-content: center; /* center canvas horizontally */
+    min-height: 360px; /* give the chart area some visual height */
+    /* ensure the container doesn't overflow and gives the canvas room to render */
+    box-sizing: border-box;
+}
+
+/* Make the canvas responsive inside the chart container */
+/* Make the canvas responsive and fit the right column */
+#usageChart {
+    display: block;
+    width: 100% !important;    /* fill container width */
+    height: 420px;             /* desktop height - Chart.js will use this pixel height */
+    max-height: 520px;
+}
+
+@media (max-width: 900px) {
+    /* shorter chart on mobile when stacked */
+    #usageChart {
+        height: 320px;
+    }
+}
+
+/* Responsive: stack columns on narrow screens */
+@media (max-width: 900px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+    .chart-container {
+        grid-column: 1 / -1;
+    }
+}
+
+footer {
+    background: #002b5c;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    margin-top: 20px;
+}

@@ -1,0 +1,570 @@
+/**
+ * Energy Chat UI - Smart Meter Assistant Popup & Widget
+ * Styles for chat interface, insight widget, and interactive components
+ */
+
+/* ============= CHAT BUTTON & POPUP =============*/
+
+.energy-chat-button {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.energy-chat-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.6);
+}
+
+.energy-chat-button.active {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.energy-chat-button-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ff4757;
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ============= CHAT POPUP MODAL =============*/
+
+.energy-chat-popup {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 400px;
+    max-height: 600px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    animation: slideUp 0.3s ease;
+    overflow: hidden;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.energy-chat-popup.hidden {
+    display: none;
+}
+
+/* Pop header */
+.energy-chat-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.energy-chat-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.energy-chat-header-subtitle {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.energy-chat-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.energy-chat-close:hover {
+    transform: rotate(90deg);
+}
+
+/* Chat messages container */
+.energy-chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: #f8f9fa;
+    max-height: 400px;
+}
+
+.energy-chat-message {
+    margin-bottom: 16px;
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.energy-chat-message.user {
+    justify-content: flex-end;
+}
+
+.energy-chat-message.assistant {
+    justify-content: flex-start;
+}
+
+.energy-message-content {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    word-wrap: break-word;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.energy-message-content.user {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 12px 4px 12px 12px;
+}
+
+.energy-message-content.assistant {
+    background: white;
+    color: #333;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px 12px 12px 12px;
+}
+
+.energy-message-meta {
+    font-size: 11px;
+    opacity: 0.7;
+    margin-top: 4px;
+    padding: 0 12px;
+}
+
+/* Typing indicator */
+.energy-typing-indicator {
+    display: flex;
+    gap: 4px;
+    align-items: flex-end;
+}
+
+.energy-typing-dot {
+    width: 8px;
+    height: 8px;
+    background: #999;
+    border-radius: 50%;
+    animation: typing 1.4s infinite;
+}
+
+.energy-typing-dot:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.energy-typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.energy-typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing {
+    0%, 60%, 100% {
+        opacity: 0.3;
+        transform: translateY(0);
+    }
+    30% {
+        opacity: 1;
+        transform: translateY(-10px);
+    }
+}
+
+/* Chat input area */
+.energy-chat-input-area {
+    padding: 16px;
+    border-top: 1px solid #e0e0e0;
+    background: white;
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    gap: 10px;
+}
+
+.energy-chat-input {
+    flex: 1;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: none;
+    max-height: 100px;
+}
+
+.energy-chat-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.energy-chat-send {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    min-width: 50px;
+}
+
+.energy-chat-send:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.energy-chat-send:active {
+    transform: translateY(0);
+}
+
+.energy-chat-send:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ============= ENERGY INSIGHT WIDGET =============*/
+
+.energy-insight-widget {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+.energy-insight-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.energy-insight-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.energy-insight-toggle {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.energy-insight-toggle:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.energy-insight-summary {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Insight metrics grid */
+.energy-metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.energy-metric {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+}
+
+.energy-metric-value {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.energy-metric-label {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+/* Alert items */
+.energy-alerts {
+    margin-bottom: 16px;
+}
+
+.energy-alert-item {
+    background: rgba(255, 255, 255, 0.15);
+    border-left: 3px solid #ffb347;
+    border-radius: 4px;
+    padding: 12px;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.energy-alert-item.warning {
+    border-left-color: #ff9800;
+}
+
+.energy-alert-item.info {
+    border-left-color: #4a90e2;
+}
+
+.energy-alert-item.success {
+    border-left-color: #4caf50;
+}
+
+.energy-alert-type {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* Chart in widget */
+.energy-insight-chart {
+    position: relative;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+.energy-chart-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+}
+
+.energy-widget-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.energy-widget-action-btn {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    padding: 10px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.energy-widget-action-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* ============= LOADING & ERROR STATES =============*/
+
+.energy-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px;
+    color: #667eea;
+}
+
+.energy-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #e0e0e0;
+    border-top: 2px solid #667eea;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.energy-error {
+    background: #fee;
+    border: 1px solid #fcc;
+    border-radius: 8px;
+    padding: 12px;
+    color: #c00;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.energy-error-close {
+    float: right;
+    background: none;
+    border: none;
+    color: #c00;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* ============= RESPONSIVE DESIGN =============*/
+
+/* Tablet (below 1000px) */
+@media (max-width: 1000px) {
+    .energy-chat-popup {
+        width: 350px;
+        right: 20px;
+        bottom: 90px;
+    }
+    
+    .energy-chat-button {
+        right: 20px;
+        bottom: 20px;
+        width: 56px;
+        height: 56px;
+        font-size: 22px;
+    }
+    
+    .energy-insight-widget {
+        padding: 20px;
+    }
+    
+    .energy-metrics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile (below 600px) */
+@media (max-width: 600px) {
+    .energy-chat-popup {
+        width: calc(100% - 20px);
+        height: calc(100vh - 100px);
+        max-height: none;
+        right: 10px;
+        bottom: 70px;
+        border-radius: 12px;
+    }
+    
+    .energy-chat-messages {
+        max-height: none;
+    }
+    
+    .energy-chat-button {
+        right: 15px;
+        bottom: 15px;
+        width: 54px;
+        height: 54px;
+    }
+    
+    .energy-insight-widget {
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+    
+    .energy-message-content {
+        max-width: 85%;
+    }
+    
+    .energy-metric-value {
+        font-size: 18px;
+    }
+    
+    .energy-chart-placeholder {
+        height: 150px;
+    }
+}
+
+/* Small mobile (below 400px) */
+@media (max-width: 400px) {
+    .energy-chat-popup {
+        width: calc(100% - 10px);
+        right: 5px;
+        left: 5px;
+    }
+    
+    .energy-message-content {
+        max-width: 90%;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+    
+    .energy-chat-input {
+        font-size: 13px;
+    }
+}
+
+/* Print styles */
+@media print {
+    .energy-chat-button,
+    .energy-chat-popup,
+    .energy-widget-action-btn {
+        display: none;
+    }
+}

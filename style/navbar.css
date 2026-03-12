@@ -1,0 +1,69 @@
+/* Header and Navigation */
+.main-header {
+    
+    background: #dbeef3;
+    width: -webkit-fill-available;
+    box-shadow: 0px 0px 10px 8px rgb(131 135 54 / 66%);
+    position: fixed;
+    top: 5px;
+    border-radius: 20px;
+    z-index: 1000;
+}
+
+.navbar {
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: auto;
+    padding:20px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: #3c2727;
+    font-family: none;
+}
+
+.nav-links {
+   
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    font-size: larger;
+}
+
+.nav-links li {
+    margin-left: 20px;
+}
+.nav-links a {
+    color: #3c2727;
+    font-weight: bold;
+    padding: 10px;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+/* Fix: Use position:absolute for ::after, set left/right/bottom properly,
+   and ensure display:block for :after to render underline. */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4px; /* slightly above the padding for visibility */
+    width: 0;
+    height: 2px;
+    background: #337ab7;
+    transition: width 0.3s ease;
+    display: block;
+    /* optional for smoother rendering */
+    border-radius: 1px;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}

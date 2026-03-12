@@ -1,0 +1,163 @@
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* ensure footer sits at bottom */
+}
+.main-header {
+    background: #fff;
+    padding: 10px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    margin-left: 20px;
+}
+
+.nav-links a {
+    color: #555;
+    font-weight: bold;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #337ab7;
+}
+
+.nav-button {
+   
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 1rem;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+    transition: background 0.2s, color 0.2s;
+}
+.nav-btn:hover {
+    background: #0074D9;
+    color: #fff;
+}
+.account-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* allow main area to grow so footer stays at the bottom */
+    flex: 1 1 auto;
+    min-height: 60vh;
+}
+.table-card {
+    background: #fff;
+    padding: 1rem; /* reduced padding for a smaller card */
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    max-width: 360px; /* smaller max width */
+    width: 100%;
+    margin: 0 auto 1rem;
+    text-align: center;
+}
+.account-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    padding: 2.5rem 2rem;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+}
+
+/* Nudge the account card slightly left to visually align with the table-card */
+.account-card {
+    transform: translateX(-100px);
+}
+
+/* Provide an alias for possible misspelling `.acount_card` and keep behaviour consistent */
+.acount_card { transform: translateX(-100px); }
+
+@media (max-width: 700px) {
+    /* remove the nudge on smaller screens so layout stacks naturally */
+    .account-card,
+    .acount_card { transform: none; margin-top: 0.75rem; }
+}
+.user-photo {
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+}
+.user-photo img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #0074D9;
+    background: #eee;
+}
+
+@media (max-width: 480px) {
+    .table-card {
+        max-width: 300px;
+        padding: 0.75rem;
+    }
+    .user-photo img {
+        width: 88px;
+        height: 88px;
+    }
+}
+.user-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 0.5rem;
+}
+.user-email, .user-phone {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 0.25rem;
+}
+.main-footer {
+    background: #222;
+    color: #fff;
+    text-align: center;
+    padding: 1rem 0;
+    margin-top: auto;
+    font-size: 0.95rem;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.07);
+}
+
+

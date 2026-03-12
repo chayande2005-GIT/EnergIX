@@ -1,0 +1,118 @@
+BILLING SYSTEM - IMPLEMENTATION SUMMARY
+========================================
+
+OBJECTIVE:
+When billing.php is opened or date is changed, the system dynamically loads hourly energy consumption 
+data from the correct month's NDJSON file and populates the table with energy readings.
+
+FILES MODIFIED/CREATED:
+========================
+
+1. get_daily_consumption.py (COMPLETELY REWRITTEN)
+   - Reads NDJSON file from BOTTOM TO TOP
+   - Finds FIRST occurrence of target date (most recent)
+   - Sorts all matching lines in chronological order (ascending)
+   - For each hour slot (00:00-01:00, 01:00-02:00, etc.):
+     * Searches from LAST to FIRST in sorted data
+     * Finds LAST energy reading that falls within that hour
+     * Returns that energy value or None (not connected)
+   - Returns JSON with format: {"00.00 - 01.00": 1.234, "01.00 - 02.00": 2.345, ...}
+
+2. get_consumption_data.php (NEW FILE - API ENDPOINT)
+   - Receives: ?date=YYYY-MM-DD parameter
+   - Determines correct month's NDJSON file (e.g., data_February_2026.ndjson)
+   - Executes get_daily_consumption.py with correct file and date
+   - Returns JSON response with success flag and hourly data
+   - Format: {"success": true, "date": "2026-02-22", "data": {...}}
+
+3. billing.php (UPDATED - BACKEND)
+   - Auto-detects current month/year globally
+   - Loads correct month's NDJSON file
+   - Initial page load executes get_daily_consumption.py for currently selected date
+   - Renders table with initial data
+
+4. billing.php (UPDATED - FRONTEND/JAVASCRIPT)
+   - REMOVED: old loadDataForDate() with page reload
+   - ADDED: loadConsumptionData() - fetches data via AJAX from get_consumption_data.php
+   - ADDED: updateTable() - dynamically updates table rows with new data
+   - Date picker change now calls loadConsumptionData() without page reload
+   - Refresh button also calls loadConsumptionData()
+   - Smooth user experience with no page reloads
+
+API FLOW:
+=========
+
+User changes date in billing.php
+         ↓
+JavaScript calls: fetch('get_consumption_data.php?date=YYYY-MM-DD')
+         ↓
+get_consumption_data.php receives date parameter
+         ↓
+Determines correct NDJSON file (data_Month_Year.ndjson)
+         ↓
+Executes: python get_daily_consumption.py <file_path> <date>
+         ↓
+get_daily_consumption.py:
+  1. Reads all lines from NDJSON file
+  2. Searches BOTTOM TO TOP for target date
+  3. Collects all matching lines
+  4. Sorts chronologically (oldest to newest)
+  5. For each hour:
+     - Searches from newest to oldest matching lines
+     - Finds LAST energy reading in that hour
+     - Stores energy value or None
+  6. Returns JSON: {"00.00 - 01.00": value, ...}
+         ↓
+PHP returns JSON response with data
+         ↓
+JavaScript updateTable() updates <table><tbody> with new rows
+         ↓
+User sees updated data instantly (no page reload)
+
+IMPORTANT DETAILS:
+==================
+
+1. HOUR SLOTS:
+   - Format in table: "00.00 - 01.00" (not "00:00" with colons)
+   - Each slot represents one hour (HH:00:00 to HH:59:59)
+   - For hour "00.00 - 01.00", we search for records with hour=0
+   - For hour "12.00 - 13.00", we search for records with hour=12
+
+2. READING STRATEGY:
+   - Takes the LAST energy reading within each hour
+   - This ensures we get the most recent consumption data for that hour
+   - If no reading in an hour, shows "Not Connected"
+
+3. DATE HANDLING:
+   - Today: shows hours 0 to current_hour (in progress)
+   - Past dates: shows hours 0 to 23 (complete day)
+
+4. FILE NAMING:
+   - Automatically finds: data_February_2026.ndjson (for February 2026)
+   - Falls back to: data.ndjson if month file doesn't exist
+   - Month format: Full month name (February, March, etc.) + underscore + year
+
+5. NO FILE MODIFICATIONS:
+   - Python script only READS the NDJSON file
+   - File is never modified, only used for information retrieval
+
+TESTING STEPS:
+==============
+
+1. Open billing.php
+   → Should show today's hourly table with initial data
+
+2. Click date picker, select a past date
+   → Table should update WITHOUT page reload
+   → New hour slots shown if selecting a future day
+
+3. Click refresh button
+   → Should reload data for current selected date
+
+4. Change from today to past date
+   → Python script searches correct month's file
+   → Correct energy values displayed per hour
+
+5. If month file is missing
+   → Falls back to data.ndjson
+   → Should still work with aggregated data

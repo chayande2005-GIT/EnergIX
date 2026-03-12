@@ -1,0 +1,87 @@
+[2026-02-28 13:23:44] === Request: action=get_chat_history, user_id=1 ===
+[2026-02-28 13:23:48] === Request: action=chat, user_id=1 ===
+[2026-02-28 13:23:48] Raw input: {"message":"Hi"}
+[2026-02-28 13:23:48] Message: Hi
+[2026-02-28 13:23:48] getEnergyData called for user_id=1, month=
+[2026-02-28 13:23:48] Looking for ndjson file: C:\xampp\htdocs\Smart_Meter/data_February_2026.ndjson
+[2026-02-28 13:23:48] Parsed 71325 lines from ndjson
+[2026-02-28 13:23:48] Daily average: 0.06, Peak: 0.15, Monthly: 0.44
+[2026-02-28 13:23:48] Energy data: {"daily_average":0.06,"daily_peak":0.15,"monthly_estimate":0.44,"monthly_cost_estimate":2.86,"highest_device":"Main Meter","trend":"stable","peak_hours":"08:00 and 09:00","offpeak_hours":"22:00-6:00"}
+[2026-02-28 13:23:48] Getting AI response for: Hi
+[2026-02-28 13:23:48] Calling Python AI...
+[2026-02-28 13:23:49] Using python
+[2026-02-28 13:23:49] Command: "python" "C:\xampp\htdocs\Smart_Meter/ai_energy_chat.py" "{ daily_average :0.06, daily_peak :0.15, monthly_estimate :0.44, monthly_cost_estimate :2.86, highest_device : Main Meter , trend : stable , peak_hours : 08:00 and 09:00 , offpeak_hours : 22:00-6:00 }" "Hi" 2>&1
+[2026-02-28 13:23:49] Python output: {"error": "Invalid input: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)"}
+
+[2026-02-28 13:23:49] Python error: Invalid input: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)
+[2026-02-28 13:23:49] Python AI failed, using fallback
+[2026-02-28 13:23:49] AI response: {"response":"Your daily usage is 0.06 kWh with monthly cost \u20b92.86. Your Main Meter uses the most energy. Ask me about specific devices or peak hours.","source":"fallback","recommendations":["Use off-peak hours for heavy loads","Reduce Main Meter usage during peak hours","Use energy-saving mode 
+[2026-02-28 13:24:00] === Request: action=chat, user_id=1 ===
+[2026-02-28 13:24:00] Raw input: {"message":"Why is my consumption high?"}
+[2026-02-28 13:24:00] Message: Why is my consumption high?
+[2026-02-28 13:24:00] getEnergyData called for user_id=1, month=
+[2026-02-28 13:24:00] Looking for ndjson file: C:\xampp\htdocs\Smart_Meter/data_February_2026.ndjson
+[2026-02-28 13:24:00] Parsed 71331 lines from ndjson
+[2026-02-28 13:24:00] Daily average: 0.06, Peak: 0.15, Monthly: 0.44
+[2026-02-28 13:24:00] Energy data: {"daily_average":0.06,"daily_peak":0.15,"monthly_estimate":0.44,"monthly_cost_estimate":2.86,"highest_device":"Main Meter","trend":"stable","peak_hours":"08:00 and 09:00","offpeak_hours":"22:00-6:00"}
+[2026-02-28 13:24:00] Getting AI response for: Why is my consumption high?
+[2026-02-28 13:24:00] Calling Python AI...
+[2026-02-28 13:24:01] Using python
+[2026-02-28 13:24:01] Command: "python" "C:\xampp\htdocs\Smart_Meter/ai_energy_chat.py" "{ daily_average :0.06, daily_peak :0.15, monthly_estimate :0.44, monthly_cost_estimate :2.86, highest_device : Main Meter , trend : stable , peak_hours : 08:00 and 09:00 , offpeak_hours : 22:00-6:00 }" "Why is my consumption high?" 2>&1
+[2026-02-28 13:24:01] Python output: {"error": "Invalid input: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)"}
+
+[2026-02-28 13:24:01] Python error: Invalid input: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)
+[2026-02-28 13:24:01] Python AI failed, using fallback
+[2026-02-28 13:24:01] AI response: {"response":"Your daily energy consumption averages 0.06 kWh. The main consumer is your Main Meter. Try shifting heavy appliance usage to off-peak hours (22:00-6:00) to save money.","source":"fallback","recommendations":["Use off-peak hours for heavy loads","Reduce Main Meter usage during peak hours
+[2026-02-28 13:24:47] === Request: action=chat, user_id=1 ===
+[2026-02-28 13:24:47] Raw input: {"message":"What is my consumed energy from 3:00 PM to 4 PM today?"}
+[2026-02-28 13:24:47] Message: What is my consumed energy from 3:00 PM to 4 PM today?
+[2026-02-28 13:24:47] getEnergyData called for user_id=1, month=
+[2026-02-28 13:24:47] Looking for ndjson file: C:\xampp\htdocs\Smart_Meter/data_February_2026.ndjson
+[2026-02-28 13:24:47] Parsed 71354 lines from ndjson
+[2026-02-28 13:24:47] Daily average: 0.06, Peak: 0.15, Monthly: 0.44
+[2026-02-28 13:24:47] Energy data: {"daily_average":0.06,"daily_peak":0.15,"monthly_estimate":0.44,"monthly_cost_estimate":2.86,"highest_device":"Main Meter","trend":"stable","peak_hours":"08:00 and 09:00","offpeak_hours":"22:00-6:00"}
+[2026-02-28 13:24:47] Getting AI response for: What is my consumed energy from 3:00 PM to 4 PM today?
+[2026-02-28 13:24:47] Calling Python AI...
+[2026-02-28 13:24:48] Using python
+[2026-02-28 13:24:48] Command: "python" "C:\xampp\htdocs\Smart_Meter/ai_energy_chat.py" "{ daily_average :0.06, daily_peak :0.15, monthly_estimate :0.44, monthly_cost_estimate :2.86, highest_device : Main Meter , trend : stable , peak_hours : 08:00 and 09:00 , offpeak_hours : 22:00-6:00 }" "What is my consumed energy from 3:00 PM to 4 PM today?" 2>&1
+[2026-02-28 13:24:48] Python output: {"error": "Invalid input: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)"}
+
+[2026-02-28 13:24:48] Python error: Invalid input: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)
+[2026-02-28 13:24:48] Python AI failed, using fallback
+[2026-02-28 13:24:48] AI response: {"response":"Your daily usage is 0.06 kWh with monthly cost \u20b92.86. Your Main Meter uses the most energy. Ask me about specific devices or peak hours.","source":"fallback","recommendations":["Use off-peak hours for heavy loads","Reduce Main Meter usage during peak hours","Use energy-saving mode 
+[2026-03-11 16:52:11] === Request: action=get_chat_history, user_id=1 ===
+[2026-03-11 16:52:17] === Request: action=get_chat_history, user_id=1 ===
+[2026-03-11 16:52:37] === Request: action=get_chat_history, user_id=1 ===
+[2026-03-11 16:56:35] === Request: action=get_chat_history, user_id=1 ===
+[2026-03-11 16:58:26] === Request: action=get_chat_history, user_id=1 ===
+[2026-03-11 17:20:30] === Request: action=get_chat_history, user_id=1 ===
+[2026-03-11 17:34:10] === Request: action=get_chat_history, user_id=2 ===
+[2026-03-11 18:02:00] === Request: action=get_chat_history, user_id=1 ===
+[2026-03-11 18:05:27] === Request: action=get_chat_history, user_id=1 ===
+[2026-03-11 18:05:46] === Request: action=get_chat_history, user_id=1 ===
+[2026-03-11 18:06:53] === Request: action=get_chat_history, user_id=1 ===
+[2026-03-11 18:08:04] === Request: action=get_chat_history, user_id=1 ===
+[2026-03-11 18:16:11] === Request: action=get_chat_history, user_id=1 ===
+[2026-03-11 18:17:00] === Request: action=get_chat_history, user_id=1 ===
+[2026-03-11 18:22:52] === Request: action=get_chat_history, user_id=1 ===
+[2026-03-11 18:24:09] === Request: action=get_chat_history, user_id=1 ===
+[2026-03-11 18:41:25] === Request: action=get_chat_history, user_id=1 ===
+[2026-03-11 18:47:26] === Request: action=chat, user_id=1 ===
+[2026-03-11 18:47:26] Raw input: {"message":"Hi"}
+[2026-03-11 18:47:26] Message: Hi
+[2026-03-11 18:47:26] getEnergyData called for user_id=1, month=
+[2026-03-11 18:47:26] Looking for ndjson file: C:\xampp\htdocs\Smart_Meter/data_March_2026.ndjson
+[2026-03-11 18:47:26] Parsed 3434 lines from ndjson
+[2026-03-11 18:47:26] Daily average: 0.01, Peak: 0.01, Monthly: 0.01
+[2026-03-11 18:47:26] Energy data: {"daily_average":0.01,"daily_peak":0.01,"monthly_estimate":0.01,"monthly_cost_estimate":0.07,"highest_device":"Main Meter","trend":"stable","peak_hours":"18:00 and 17:00","offpeak_hours":"22:00-6:00"}
+[2026-03-11 18:47:26] Getting AI response for: Hi
+[2026-03-11 18:47:26] Calling Python AI...
+[2026-03-11 18:47:26] Using python
+[2026-03-11 18:47:26] Command: "python" "C:\xampp\htdocs\Smart_Meter/ai_energy_chat.py" "{ daily_average :0.01, daily_peak :0.01, monthly_estimate :0.01, monthly_cost_estimate :0.07, highest_device : Main Meter , trend : stable , peak_hours : 18:00 and 17:00 , offpeak_hours : 22:00-6:00 }" "Hi" 2>&1
+[2026-03-11 18:47:27] Python output: {"error": "Invalid input: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)"}
+
+[2026-03-11 18:47:27] Python error: Invalid input: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)
+[2026-03-11 18:47:27] Python AI failed, using fallback
+[2026-03-11 18:47:27] AI response: {"response":"Your daily usage is 0.01 kWh with monthly cost \u20b90.07. Your Main Meter uses the most energy. Ask me about specific devices or peak hours.","source":"fallback","recommendations":["Use off-peak hours for heavy loads","Reduce Main Meter usage during peak hours","Use energy-saving mode 
+[2026-03-11 18:48:26] === Request: action=get_chat_history, user_id=1 ===

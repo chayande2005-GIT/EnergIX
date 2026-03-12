@@ -1,0 +1,253 @@
+BILLING SYSTEM - COMPLETE SETUP & USAGE GUIDE
+==============================================
+
+## WHAT WAS IMPLEMENTED
+
+A dynamic billing dashboard that:
+1. Automatically detects the current month's NDJSON file
+2. Loads hourly energy consumption data on page load
+3. Allows date selection via calendar picker
+4. Dynamically updates table WITHOUT page reload
+5. Reads NDJSON file from bottom-to-top for efficiency
+6. Extracts the LAST energy reading for each hour slot
+
+## FILES INVOLVED
+
+### New/Modified Files:
+
+1. **get_daily_consumption.py** (REWRITTEN)
+   - Location: c:\xampp\htdocs\Smart_Meter\
+   - Purpose: Extracts hourly energy consumption from NDJSON file
+   - How it works:
+     * Reads entire NDJSON file into memory
+     * Searches from BOTTOM TO TOP for target date
+     * For each matching line, stores timestamp and energy
+     * Sorts matching lines by timestamp (oldest to newest)
+     * For each hour slot, finds the LAST energy reading in that hour
+     * Returns JSON with hour ranges and energy values
+
+2. **get_consumption_data.php** (NEW)
+   - Location: c:\xampp\htdocs\Smart_Meter\
+   - Purpose: API endpoint for fetching hourly consumption
+   - Endpoint: /Smart_Meter/get_consumption_data.php?date=YYYY-MM-DD
+   - Response format: {"success": true, "date": "...", "data": {...}}
+
+3. **billing.php** (UPDATED - Backend)
+   - Backend logic updated to:
+     * Detect selected date from GET parameter
+     * Auto-determine current month/year
+     * Find correct month's NDJSON file (data_Month_Year.ndjson)
+     * Fall back to data.ndjson if month file not found
+     * Execute Python script on page load for initial data
+
+4. **billing.php** (UPDATED - Frontend/JavaScript)
+   - New functions:
+     * loadConsumptionData(dateStr) - AJAX call to API
+     * updateTable(hourlyData) - Dynamically updates table rows
+   - Event listeners updated:
+     * Date picker change → calls loadConsumptionData()
+     * Refresh button → calls loadConsumptionData()
+   - NO MORE PAGE RELOADS - smooth AJAX updates
+
+## HOW TO TEST
+
+### Method 1: Automated Test Page
+
+1. Open your browser
+2. Go to: http://localhost/Smart_Meter/test_billing.php
+3. Review test results:
+   - Green (✓ PASS) = System working
+   - Red (✗ FAIL) = Problem detected
+
+### Method 2: Manual Testing
+
+1. **Page Load Test:**
+   - Go to: http://localhost/Smart_Meter/billing.php
+   - Check table shows today's hourly consumption
+   - Should show either energy values or "Not Connected"
+
+2. **Date Picker Test:**
+   - Click the date picker (calendar icon)
+   - Select a past date
+   - Table should update WITHOUT page reload
+   - Hours shown should match selected date
+
+3. **Refresh Button Test:**
+   - Click the refresh button (↻)
+   - Table should reload with same date's data
+   - No page flicker
+
+4. **Python Script Test (command line):**
+   ```
+   cd c:\xampp\htdocs\Smart_Meter
+   python get_daily_consumption.py data_February_2026.ndjson 2026-02-22
+   ```
+   - Should output JSON like: {"00.00 - 01.00": 1.234, ...}
+   - If nothing works, check Python is installed: 
+     `python --version` in PowerShell
+
+## TROUBLESHOOTING
+
+### Problem: Table shows "Not Connected" for all hours
+
+**Solutions:**
+1. Check NDJSON file exists and has data:
+   - File should be at: c:\xampp\htdocs\Smart_Meter\data_February_2026.ndjson
+   - Or fallback: c:\xampp\htdocs\Smart_Meter\data.ndjson
+   - File should have thousands of lines with valid JSON
+
+2. Check file permissions:
+   - Right-click file → Properties → Security
+   - XAMPP user should have Read permission
+
+3. Check timestamp format in NDJSON:
+   - Each line should have "timestamp" field with Unix timestamp (seconds)
+   - Example: {"timestamp": 1708620000, "energy": 2.34, ...}
+
+### Problem: JavaScript console error about fetch
+
+**Solutions:**
+1. Check browser console (F12 → Console tab)
+2. Look for error message
+3. Check PHP error log:
+   - C:\xampp\apache\logs\error.log
+4. Verify get_consumption_data.php exists:
+   - c:\xampp\htdocs\Smart_Meter\get_consumption_data.php
+
+### Problem: Python script not executing
+
+**Solutions:**
+1. Verify Python is installed:
+   - Open PowerShell
+   - Type: `python --version`
+   - Should show version (e.g., Python 3.11.0)
+
+2. Check PHP can execute Python:
+   - Open PowerShell
+   - Type: `python c:\xampp\htdocs\Smart_Meter\get_daily_consumption.py`
+   - Should output empty {} or error with instructions
+
+## TECHNICAL DETAILS
+
+### Python Script Algorithm
+
+```
+INPUT: ndjson_file_path, target_date (YYYY-MM-DD)
+
+STEP 1: Read all lines from NDJSON file
+STEP 2: Search from BOTTOM TO TOP for target_date
+        - Find first (most recent) occurrence
+        - Collect all lines with target_date
+STEP 3: Sort collected lines by timestamp (ascending order)
+        - Gives chronological order from oldest to newest
+
+STEP 4: For each hour (0 to 23 or current hour):
+        - Search sorted lines from NEWEST to OLDEST (reverse)
+        - Find first (LAST in time) energy value for that hour
+        - Store energy value or None (not connected)
+
+RETURN: JSON dictionary with hour ranges as keys
+        Example: {"00.00 - 01.00": 1.234, "01.00 - 02.00": null, ...}
+```
+
+### Hour Format
+
+- Display format: "00.00 - 01.00" (dots, not colons)
+- This represents: 00:00:00 to 00:59:59
+- For hour 12: "12.00 - 13.00" = 12:00:00 to 12:59:59
+
+### Data Flow
+
+```
+User opens billing.php
+        ↓
+Backend PHP detects selected date (GET parameter)
+        ↓
+Backend finds correct month file (data_Month_Year.ndjson)
+        ↓
+Backend executes Python script
+        ↓
+Python returns hourly data as JSON
+        ↓
+Page renders with data in table
+
+---
+
+User changes date via picker
+        ↓
+JavaScript calls: fetch('get_consumption_data.php?date=...')
+        ↓
+get_consumption_data.php:
+  - Detects month/year from date
+  - Finds correct NDJSON file
+  - Runs Python script
+  - Returns JSON with data
+        ↓
+updateTable() rebuilds <table><tbody> rows
+        ↓
+User sees new date's data instantly (no reload)
+```
+
+## IMPORTANT NOTES
+
+1. **No Data Modification:** Python script ONLY READS the NDJSON file
+   - File is never modified
+   - Original data integrity preserved
+
+2. **Date Range:** 
+   - Today: Shows hours 0 to current_hour (in progress)
+   - Past dates: Shows hours 0 to 23 (complete day)
+   - Future dates: Not available (only current/past)
+
+3. **Month Files:**
+   - Format: data_Month_Year.ndjson (e.g., data_February_2026.ndjson)
+   - If not found, falls back to data.ndjson
+
+4. **Energy Values:**
+   - Takes the LAST reading within each hour
+   - This ensures most recent data is shown
+   - If no reading in hour, displays "Not Connected"
+
+## TESTING CHECKLIST
+
+✓ Visit http://localhost/Smart_Meter/test_billing.php
+  - All tests should pass (green)
+
+✓ Open billing.php
+  - Table loads on page load
+  - Data shown for today
+
+✓ Click calendar icon
+  - Select a past date
+  - Table updates without reload
+
+✓ Click refresh button
+  - Reloads data for current date
+  - Table updates smoothly
+
+✓ Check browser console (F12)
+  - No JavaScript errors
+  - fetch() calls succeed
+
+✓ Check PHP error log (C:\xampp\apache\logs\error.log)
+  - No errors related to billing
+  - Python script execution successful
+
+## SUPPORT
+
+If something doesn't work:
+
+1. **First:** Check test_billing.php for failures
+2. **Second:** Check browser console (F12 → Console)
+3. **Third:** Check PHP error log
+4. **Fourth:** Verify NDJSON file exists and has data
+5. **Fifth:** Verify Python is installed and working
+
+## CONCLUSION
+
+The billing system is designed to be:
+- **Automatic:** Auto-detects month files and dates
+- **Efficient:** Reads files from bottom-to-top
+- **Responsive:** AJAX updates without page reloads
+- **Reliable:** Fallback to data.ndjson if needed
+- **Safe:** Only reads, never modifies data
